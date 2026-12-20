@@ -1,5 +1,4 @@
 import os
-import sys
 
 
 def solve(n, grid, edges):
@@ -137,9 +136,11 @@ def run(data):
     return '\n'.join(answers) + ('\n' if answers else '')
 
 
-for name in os.listdir('/input'):
+input_dir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+output_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+for name in os.listdir(input_dir):
     if name.endswith('.in'):
-        with open('/input/' + name, 'rb') as source:
+        with open(os.path.join(input_dir, name), 'rb') as source:
             result = run(source.read())
-        with open('/output/' + name[:-3] + '.out', 'w', encoding='utf-8') as target:
+        with open(os.path.join(output_dir, name[:-3] + '.out'), 'w', encoding='utf-8') as target:
             target.write(result)
